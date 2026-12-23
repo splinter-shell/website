@@ -1,0 +1,27 @@
+---
+import Site from '../layouts/Site.astro';
+import { base, getLocale, localizePath, messages } from '../i18n/messages';
+const locale = getLocale(Astro.currentLocale);
+const t = messages[locale];
+const href = (path: string) => localizePath(locale, path);
+---
+<Site>
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> {t.status}</p>
+      <h1>{t.heroTitle}<br /> <em>{t.heroEmphasis}</em></h1>
+      <p class="lede">{t.heroDescription}</p>
+      <div class="actions"><a class="button" href={href('/docs')}>{t.exploreDocs} <span>→</span></a><a class="secondary" href={href('/docs/roadmap')}>{t.seeRoadmap} →</a></div>
+    </div>
+    <div class="art"><img src={base + '/splinter.jpeg'} alt={t.imageAlt} width="2048" height="2048" /></div>
+  </section>
+  <section class="wrap features-section" aria-labelledby="features-title">
+    <p class="eyebrow">{t.vision}</p>
+    <h2 id="features-title">{t.featuresTitle}</h2>
+    <p class="section-intro">{t.featuresIntro}</p>
+    <div class="features">{t.features.map(([title, description]) => <div><h3>{title}</h3><p>{description}</p></div>)}</div>
+    <a class="secondary" href={href('/docs/capabilities')}>{t.exploreCapabilities} →</a>
+  </section>
+  <section class="wrap protocol"><div><p class="eyebrow">{t.protocolEyebrow}</p><h2>{t.protocolTitle}</h2><p>{t.protocolDescription}</p></div><a class="secondary" href={href('/spp')}>{t.meetSpp} →</a></section>
+  <section class="wrap journey"><div><p class="eyebrow">{t.journeyEyebrow}</p><h2>{t.journeyTitle}</h2><p class="section-intro">{t.journeyDescription}</p></div><a class="secondary" href={href('/docs/roadmap')}>{t.followRoadmap} →</a></section>
+</Site>

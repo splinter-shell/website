@@ -1,41 +1,48 @@
 ---
 import '../styles/site.css';
-const { title = 'Splinter', description = 'A TypeScript framework for Wayland shells.', docs = false } = Astro.props.frontmatter ?? Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const path = Astro.url.pathname.replace(/\/$/, '');
-const links = [
-  ['Overview', '/docs'],
-  ['Capabilities', '/docs/capabilities'],
-  ['Architecture', '/docs/architecture'],
-  ['Configuration', '/docs/configuration'],
-  ['Roadmap', '/docs/roadmap'],
-  ['Shell Plugin Protocol', '/spp'],
-];
+import { base, getLocale, getPagePath, locales, localizePath, messages, type Locale } from '../i18n/messages';
+
+const locale = getLocale(Astro.currentLocale);
+const t = messages[locale];
+const { title = 'Splinter', description = t.description, docs = false } = Astro.props.frontmatter ?? Astro.props;
+const path = getPagePath(Astro.url.pathname, locale);
+const links = ['/docs', '/docs/capabilities', '/docs/architecture', '/docs/configuration', '/docs/roadmap', '/spp'];
+const languageOptions = Object.keys(locales) as Locale[];
+const absoluteUrl = (language: Locale) => new URL(localizePath(language, path), Astro.site).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" href={base + '/splinter.jpeg'} />
-    <title>{title === 'Splinter' ? title + ' — Wayland shell framework' : title + ' · Splinter'}</title>
+    <link rel="canonical" href={absoluteUrl(locale)} />
+    {languageOptions.map(language => <link rel="alternate" hreflang={language} href={absoluteUrl(language)} />)}
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl('en')} />
+    <title>{title === 'Splinter' ? title + ' — ' + t.subtitle : title + ' · Splinter'}</title>
   </head>
   <body>
     <header class="top">
-      <nav class="wrap nav" aria-label="Main navigation">
-        <a class="brand" href={base + '/'}><img src={base + '/splinter.jpeg'} alt="" width="40" height="40" />splinter<span>.</span></a>
+      <nav class="wrap nav" aria-label={t.mainNavigation}>
+        <a class="brand" href={localizePath(locale, '/')}><img src={base + '/splinter.jpeg'} alt="" width="40" height="40" />splinter<span>.</span></a>
         <div class="navlinks">
-          <a href={base + '/docs/'}>Docs</a>
-          <a href={base + '/spp/'}>SPP</a>
+          <a href={localizePath(locale, '/docs')}>{t.docs}</a>
+          <a href={localizePath(locale, '/spp')}>SPP</a>
           <a href="https://github.com/splinter-shell">GitHub ↗</a>
+          <details class="language">
+            <summary aria-label={t.language}>{locales[locale].name}</summary>
+            <ul aria-label={t.language}>
+              {languageOptions.map(language => <li><a href={localizePath(language, path)} lang={language} hreflang={language} aria-current={locale === language ? 'page' : undefined}>{locales[language].name}</a></li>)}
+            </ul>
+          </details>
         </div>
       </nav>
     </header>
     {docs ? <main class="wrap docs">
-      <aside><nav aria-label="Documentation"><p class="eyebrow">Field guide</p>{links.map(([label, href]) => <a href={base + href + '/'} aria-current={path === base + href ? 'page' : undefined}>{label}</a>)}</nav></aside>
+      <aside><nav aria-label={t.documentation}><p class="eyebrow">{t.fieldGuide}</p>{links.map((href, index) => <a href={localizePath(locale, href)} aria-current={path === href ? 'page' : undefined}>{t.links[index]}</a>)}</nav></aside>
       <article><slot /></article>
     </main> : <main><slot /></main>}
-    <footer class="wrap footer"><span>Made for the wonderfully weird Linux desktop.</span><a href="https://github.com/splinter-shell">Find us on GitHub ↗</a></footer>
+    <footer class="wrap footer"><span>{t.footer}</span><a href="https://github.com/splinter-shell">{t.github} ↗</a></footer>
   </body>
 </html>
