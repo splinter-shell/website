@@ -1,41 +1,51 @@
 ---
 layout: ../../layouts/Site.astro
 title: Capabilities
-description: Planned surfaces, native services and extension points.
+description: Working surfaces, native services and planned extension points.
 docs: true
 ---
+
 # Capabilities
 
-Splinter's design covers the mechanics needed to build a complete desktop shell. This is the planned scope, with delivery organized by the roadmap.
+The runtime foundations are in place. Native system services and more specialized desktop surfaces are being developed in stages.
 
 ## Surfaces and interaction
 
-- Multi-monitor native layer-shell surfaces, output hotplug and per-output configuration.
-- Edge reservation, transparent overlays, input regions and keyboard focus control.
-- Popouts, tray menus, animated panels and optional merged shapes.
-- Text input and input method support, session locks and greeter surfaces.
+- Native layer-shell surfaces on matching monitors, with output hotplug and fractional scaling (integer fallback).
+- Edge reservation, visibility, input passthrough and keyboard focus; runtime commands control exclusive zones, input regions, keyboard modes and visibility.
+- Popouts, tray menus, merged panel shapes, session locks and greeter surfaces remain planned.
+
+The text-input and IME prototype passed its initial tests, with limitations such as undo, clipboard and password masking still to address.
 
 ## Native system services
+
+Live `shell.monitors` reports connected outputs. The system statistics service publishes `system.cpu`, `system.memory` and `system.disk` on demand.
+
+Schemas and pure logic are in place for parts of Hyprland, audio, MPRIS, power, brightness, networking, Bluetooth, notifications and app discovery. Their full live integrations are still planned.
 
 | Area | Planned capabilities |
 | --- | --- |
 | Windows and workspaces | Hyprland workspaces, clients, monitors and dispatch; Wayland toplevel control |
 | Audio and media | PipeWire volume, mute, devices and per-app streams; MPRIS playback |
 | Connectivity | Network status and scanning, Bluetooth state |
-| Power and hardware | Battery, brightness, CPU, memory, GPU, temperatures and usage |
+| Power and hardware | Battery, brightness, GPU, temperatures and network usage |
 | Desktop integration | Notifications, Do Not Disturb, system tray, application discovery and image caching |
 | Session | Idle detection, idle inhibition, session actions, screencopy, PAM, polkit and greetd |
 
 ## Author experience
 
-Shell authors define their own layout, styling and behavior. The planned author tooling includes typed state and commands, fixture-based development, native socket access, hot reload and reusable frontend integrations.
+The framework-neutral SDK, Svelte integration, Vite preset, typed fixtures, shared `ui.*` state and bundle reload are implemented. Run a shell from its manifest directory and inspect its bus through the CLI:
 
-A TOML manifest describes the shell and its surfaces. Shell-owned settings can be overridden by users, with Lua planned for programmatic configuration.
+```sh
+splinter-shell ./my-shell
+splinter-shell ctl --app-id my-shell get shell.monitors
+splinter-shell ctl --app-id my-shell sub shell.monitors
+splinter-shell ctl --app-id my-shell cmd ui.set '{"key":"drawer","value":true}'
+splinter-shell ctl --app-id my-shell reload
+```
 
-## Plugins
+The socket supports `get`, `sub`, `cmd` and `reload`.
 
-Features such as weather, lyrics, visualizers, screen recording and integrations with web APIs can live in independent plugins. The Shell Plugin Protocol proposal explores how these backends can be reused across multiple hosts.
+## Plugins and later capabilities
 
-## Beyond the initial scope
-
-Additional compositor integrations, broader UI adapters, more connectivity controls and additional SPP runtimes and capabilities are candidates for later development.
+SPP hosting, supervision and Lua configuration are planned. Weather, lyrics, visualizers, screen recording and web API integrations can eventually be built as plugins. Additional compositors, hardware metrics, connectivity control and UI adapters are later goals.

@@ -3,9 +3,10 @@ layout: ../../layouts/Site.astro
 title: Architecture
 docs: true
 ---
+
 # Architecture
 
-Splinter loads a shell defined by a manifest and UI bundle. The runtime creates native Wayland surfaces with independent JavaScript contexts, connects them to system services and manages rendering.
+Splinter loads a shell from a TOML manifest and a UI bundle. Each surface has its own Blitz document and QuickJS context. The Rust main thread owns the surfaces and the broker, while a separate services thread handles asynchronous I/O.
 
 ```text
 Shell UI / TypeScript SDK
@@ -19,16 +20,16 @@ Shell UI / TypeScript SDK
 
 ## UI and rendering
 
-Shell authors control their UI. The SDK is designed independently of frontend frameworks, and renderer integrations can be developed separately. Svelte is the first integration in development.
-
-Blitz provides layout and styling. Vello handles drawing, with CPU rendering as the planned default and experimental GPU rendering available for evaluation.
+The framework-neutral TypeScript SDK provides typed subscriptions, commands and stores. The Svelte custom renderer and Vite preset are working, and browser fixtures allow testing without a compositor. Vello CPU is the default; the opt-in GPU backend also works. Laptop measurements favor CPU for bars, OSDs and still surfaces, and GPU for large animated panels, at a substantial memory cost. Even with GPU, the synthetic 4K drawer missed some frames.
 
 ## System services
 
-The typed bus carries state, commands and replies between the UI and Rust services. Rust schemas generate TypeScript types for the core interface. Retained state can outlive a UI context, so a rebuilt surface can pick up cached values.
+The broker retains state across UI contexts. Rust schemas generate TypeScript channel and payload types, including shared generic payloads. The Unix socket carries newline-delimited JSON envelopes. System statistics poll only while subscribed; the runtime requests frames when something changes or animates.
 
-The runtime is designed around event-driven updates. When possible, polling services run only while subscribed, and frames are requested when something changes or animates.
+## Development and recovery
+
+Set `SPLINTER_DEV=1` to watch bundle files and rebuild each surface in place while preserving bus state. If a surface crashes, its context restarts; after three crashes in 60 seconds it stops and the core draws an error. Saving a fixed bundle or running `splinter-shell ctl reload` retries stopped surfaces. Tracing logs identify the shell by `app_id`.
 
 ## Extending a shell
 
-The proposed SPP adapter hosts plugin backends and authorizes access to their public state, commands and events. Native system services and plugin services remain accessible through the shell's author-facing interfaces.
+The proposed SPP adapter will host plugin backends and authorize their public state, commands and events. Lua configuration and additional UI integrations are planned.

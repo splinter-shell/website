@@ -3,9 +3,10 @@ layout: ../../../layouts/Site.astro
 title: Arquitetura
 docs: true
 ---
+
 # Arquitetura
 
-Splinter carrega um shell definido por um manifesto e um pacote de interface. O runtime cria superfícies Wayland nativas com contextos JavaScript independentes, conecta-as aos serviços do sistema e gerencia a renderização.
+O Splinter carrega um shell a partir de um manifesto TOML e de um bundle de interface. Cada superfície tem seu próprio documento Blitz e contexto QuickJS. A thread principal em Rust gerencia as superfícies e o broker, enquanto uma thread separada de serviços cuida da E/S assíncrona.
 
 ```text
 Interface do shell / SDK TypeScript
@@ -19,16 +20,16 @@ Interface do shell / SDK TypeScript
 
 ## Interface e renderização
 
-Os autores de shells controlam sua interface. O SDK é projetado independentemente dos frameworks frontend, e as integrações com renderizadores podem ser desenvolvidas separadamente. Svelte é a primeira integração em desenvolvimento.
-
-Blitz fornece layout e estilização. Vello cuida do desenho, com renderização por CPU como padrão planejado e renderização experimental por GPU disponível para avaliação.
+O SDK TypeScript independente de frameworks oferece assinaturas, comandos e stores tipados. O renderizador personalizado do Svelte e o preset Vite funcionam, e dados simulados permitem testes no navegador sem compositor. Vello CPU é o padrão; o backend GPU opcional também funciona. Medições em um notebook favorecem CPU para barras, OSDs e superfícies estáticas, e GPU para painéis grandes animados, com custo considerável de memória. Mesmo com GPU, o painel sintético em 4K perdeu alguns quadros.
 
 ## Serviços do sistema
 
-O barramento tipado transporta estado, comandos e respostas entre a interface e os serviços Rust. Esquemas Rust geram tipos TypeScript para a interface principal. O estado retido pode sobreviver a um contexto de interface, permitindo que uma superfície recriada recupere valores armazenados em cache.
+O broker retém o estado entre contextos de interface. Esquemas Rust geram tipos TypeScript para canais e payloads, inclusive payloads genéricos compartilhados. O socket Unix transporta envelopes JSON delimitados por quebras de linha. As estatísticas do sistema são coletadas somente enquanto há assinantes; o runtime solicita quadros quando algo muda ou é animado.
 
-O runtime é projetado em torno de atualizações orientadas a eventos. Sempre que possível, os serviços de consulta periódica são executados apenas enquanto há assinantes, e os quadros são solicitados quando algo muda ou está em animação.
+## Desenvolvimento e recuperação
+
+Defina `SPLINTER_DEV=1` para monitorar o bundle e reconstruir cada superfície sem perder o estado do barramento. Se uma superfície falhar, seu contexto é reiniciado; após três falhas em 60 segundos, ela para e o núcleo desenha um erro. Salvar um bundle corrigido ou executar `splinter-shell ctl reload` permite tentar novamente. Os logs do tracing identificam o shell pelo `app_id`.
 
 ## Estendendo um shell
 
-O adaptador SPP proposto hospeda backends de plugins e autoriza o acesso ao estado público, comandos e eventos. Os serviços nativos do sistema e os serviços de plugins continuam acessíveis pelas interfaces oferecidas aos autores de shells.
+O adaptador SPP proposto hospedará backends de plugins e autorizará o acesso ao estado, comandos e eventos públicos. Configuração Lua e outras integrações de interface estão planejadas.

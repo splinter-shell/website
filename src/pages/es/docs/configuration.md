@@ -3,15 +3,17 @@ layout: ../../../layouts/Site.astro
 title: Configuración
 docs: true
 ---
+
 # Configuración
 
-El diseño de configuración de Splinter proporciona a cada shell su propio manifiesto, superficies y ajustes. A continuación, un manifiesto ilustrativo que utiliza la interfaz propuesta para autores.
+Un shell es un directorio con `shell.toml` y su bundle de interfaz. El manifiesto requiere `app_id` (letras minúsculas, dígitos y guiones) y `ui` (ruta de un módulo ES relativa al manifiesto). Este ejemplo sigue el shell mínimo:
 
 ```toml
 app_id = "my-shell"
 name = "My Shell"
 ui = "dist/app.js"
 css = ["dist/app.css"]
+renderer = "cpu"
 
 [surfaces.bar]
 layer = "top"
@@ -24,9 +26,11 @@ keyboard = "none"
 show_clock = true
 ```
 
-## Ajustes del usuario
+Las superficies utilizan tablas con nombre. Por defecto se crea una superficie layer-shell en cada monitor correspondiente. `monitors` selecciona los nombres de los conectores, `singleton` limita la creación a una sola instancia y `order` determina el orden de creación. `enabled = false` elimina una superficie y `visible = false` hace que comience oculta. `input = "none"` permite que los eventos del puntero la atraviesen.
 
-Los usuarios pueden sustituir campos individuales en el archivo de configuración del shell, ubicado en el directorio de configuración XDG. Las superficies y los plugins con nombre se combinan por clave.
+## Personalización por parte del usuario
+
+El runtime combina los valores predeterminados del framework, el `shell.toml` del autor y `$XDG_CONFIG_HOME/<app_id>/config.toml` (normalmente `~/.config/<app_id>/config.toml`). Las tablas se fusionan por clave, los valores escalares se sobrescriben y las listas se sustituyen por completo. La identidad, `ui` y `lua` corresponden al autor.
 
 ```toml
 # ~/.config/my-shell/config.toml
@@ -37,4 +41,10 @@ height = 42
 show_clock = false
 ```
 
-El framework gestiona la configuración general de las superficies, mientras que cada shell define el significado de sus propios ajustes. La configuración programática con Lua está prevista para una fase posterior del desarrollo.
+Cada shell define sus propios ajustes, disponibles en la interfaz mediante `config.settings`.
+
+## Recarga
+
+Usa `splinter-shell ctl reload` o envía SIGHUP para volver a leer la configuración. Los cambios de ajustes se publican y solo se recrean las superficies modificadas. Una configuración inválida conserva la configuración activa y publica `config.error`. Los cambios de rutas del bundle, fuentes, renderizador y nivel de registro en el manifiesto requieren reiniciar. El modo de desarrollo permite recargar el contenido del bundle en ejecución.
+
+La configuración en Lua y la aplicación de cambios de plugins mediante el supervisor están previstas.

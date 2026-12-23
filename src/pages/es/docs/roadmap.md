@@ -10,11 +10,11 @@ El desarrollo de Splinter se organiza en cinco fases. Cada una establece las bas
 
 ## Fase 0 · Fundamentos del runtime
 
-Superficies nativas, conexión y desconexión dinámica de monitores, manifiestos TOML, un intermediario IPC tipado y generación de tipos TypeScript. Establecer el SDK para autores, la integración con renderizadores, el acceso por línea de comandos y la recarga en desarrollo.
+Los cimientos del runtime funcionan: superficies layer-shell nativas, conexión y desconexión de monitores con escalado, carga y recarga TOML, IPC tipado y tipos TypeScript generados, integración Svelte, CLI, recarga durante el desarrollo y recuperación de fallos de superficies. La barra y el OSD de svelte-shell ya han funcionado en Hyprland con datos reales de los monitores y datos simulados para otros servicios.
 
 ## Fase 1 · Servicios cotidianos del sistema
 
-Llevar datos del sistema en tiempo real a barras y paneles mediante servicios de espacios de trabajo, audio, multimedia, batería, brillo, estadísticas del sistema, red, Bluetooth, notificaciones y bandeja.
+El servicio de estadísticas de CPU, memoria y disco bajo demanda está integrado en el runtime. Ya existen esquemas y lógica de procesamiento de otros servicios; las integraciones en tiempo real de espacios de trabajo, audio, multimedia, batería, brillo, red, Bluetooth, notificaciones y bandeja siguen previstas.
 
 ## Fase 2 · Superficies y extensibilidad
 
@@ -22,7 +22,7 @@ Desarrollar ventanas emergentes ancladas, formas complejas de paneles, acciones 
 
 ## Fase 3 · Experiencias de escritorio completas
 
-Ampliar el núcleo con controles de ventanas, gestión de inactividad, screencopy, bloqueo de sesión, autenticación, descubrimiento de aplicaciones, caché de imágenes, audio por aplicación y métricas adicionales de hardware.
+Ampliar el núcleo con control de ventanas, inactividad, captura de pantalla, bloqueo de sesión, autenticación, descubrimiento de aplicaciones, caché de imágenes, audio por aplicación y métricas adicionales de hardware. Los esquemas de escritorio y multimedia, la ordenación de aplicaciones y el análisis de comandos ya sientan las bases para esta etapa.
 
 ## Fase 4 · Herramientas de lanzamiento
 
@@ -32,4 +32,4 @@ Introducir la configuración con Lua, publicar los paquetes del runtime y del SD
 
 Explorar más integraciones con frameworks de interfaz, soporte para otros compositores, controles más completos de conectividad y capacidades y perfiles de runtime adicionales de SPP.
 
-El proyecto busca mantener un uso de memoria predecible y un número de activaciones durante la inactividad cercano a cero. La hoja de ruta interna incluye un límite de 230 MB PSS con dos monitores para compilaciones de lanzamiento que utilizan renderizado por CPU. Es un objetivo de desarrollo que se mide en los hitos de integración.
+El proyecto busca mantener un consumo de memoria predecible y las activaciones de CPU en reposo cerca de cero. Cada etapa tiene como objetivo un máximo de 230 MB de PSS con dos monitores, Vello CPU y compilación de release (mediana de los últimos diez minutos de una ejecución de veinte minutos). El resultado de la medición de la etapa 0 sigue pendiente.

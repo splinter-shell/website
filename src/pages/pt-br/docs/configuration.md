@@ -3,15 +3,17 @@ layout: ../../../layouts/Site.astro
 title: Configuração
 docs: true
 ---
+
 # Configuração
 
-O design de configuração do Splinter dá a cada shell seu próprio manifesto, superfícies e configurações. A seguir, um manifesto ilustrativo que usa a interface proposta para autores.
+Um shell é um diretório com `shell.toml` e seu bundle de interface. O manifesto exige `app_id` (letras minúsculas, dígitos e hífens) e `ui` (caminho de um módulo ES relativo ao manifesto). Este exemplo segue o shell mínimo:
 
 ```toml
 app_id = "my-shell"
 name = "My Shell"
 ui = "dist/app.js"
 css = ["dist/app.css"]
+renderer = "cpu"
 
 [surfaces.bar]
 layer = "top"
@@ -24,9 +26,11 @@ keyboard = "none"
 show_clock = true
 ```
 
-## Ajustes pelo usuário
+As superfícies usam tabelas nomeadas. Por padrão, uma superfície layer-shell é criada em cada monitor correspondente. `monitors` seleciona os nomes dos conectores, `singleton` limita a criação a uma instância e `order` define a ordem de criação. `enabled = false` remove a superfície e `visible = false` a inicia oculta. `input = "none"` permite que os eventos do ponteiro passem através dela.
 
-Os usuários podem substituir campos individuais no arquivo de configuração do shell, no diretório de configuração XDG. Superfícies e plugins nomeados são combinados por chave.
+## Personalização pelo usuário
+
+O runtime combina os valores padrão do framework, o `shell.toml` do autor e `$XDG_CONFIG_HOME/<app_id>/config.toml` (normalmente `~/.config/<app_id>/config.toml`). Tabelas são mescladas por chave, valores escalares são sobrescritos e listas são substituídas por inteiro. A identidade, `ui` e `lua` pertencem ao autor.
 
 ```toml
 # ~/.config/my-shell/config.toml
@@ -37,4 +41,10 @@ height = 42
 show_clock = false
 ```
 
-O framework gerencia a configuração geral das superfícies, enquanto cada shell define o significado de suas próprias configurações. A configuração programática com Lua está planejada para uma fase posterior do desenvolvimento.
+O shell define suas próprias configurações, disponíveis na interface por meio de `config.settings`.
+
+## Recarga
+
+Use `splinter-shell ctl reload` ou envie SIGHUP para reler a configuração. Alterações nos ajustes são publicadas e apenas as superfícies modificadas são recriadas. Uma configuração inválida mantém a configuração em execução e publica `config.error`. Alterações nos caminhos do bundle, nas fontes, no renderizador e no nível de log do manifesto exigem reinicialização. O modo de desenvolvimento permite recarregar o conteúdo do bundle em execução.
+
+A configuração em Lua e a aplicação das mudanças nos plugins pelo supervisor estão planejadas.
