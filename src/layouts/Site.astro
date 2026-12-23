@@ -1,0 +1,38 @@
+---
+import '../styles/site.css';
+const { title = 'Splinter', description = 'A TypeScript framework for Wayland shells.', docs = false } = Astro.props.frontmatter ?? Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(/\/$/, '');
+const links = [
+  ['Overview', '/docs'],
+  ['Architecture', '/docs/architecture'],
+  ['Shell Plugin Protocol', '/spp'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={base + '/splinter.jpeg'} />
+    <title>{title === 'Splinter' ? title + ' — Wayland shell framework' : title + ' · Splinter'}</title>
+  </head>
+  <body>
+    <header class="top">
+      <nav class="wrap nav" aria-label="Main navigation">
+        <a class="brand" href={base + '/'}><img src={base + '/splinter.jpeg'} alt="" width="40" height="40" />splinter<span>.</span></a>
+        <div class="navlinks">
+          <a href={base + '/docs/'}>Docs</a>
+          <a href={base + '/spp/'}>SPP</a>
+          <a href="https://github.com/splinter-shell">GitHub ↗</a>
+        </div>
+      </nav>
+    </header>
+    {docs ? <main class="wrap docs">
+      <aside><nav aria-label="Documentation"><p class="eyebrow">Field guide</p>{links.map(([label, href]) => <a href={base + href + '/'} aria-current={path === base + href ? 'page' : undefined}>{label}</a>)}</nav></aside>
+      <article><slot /></article>
+    </main> : <main><slot /></main>}
+    <footer class="wrap footer"><span>Made for the wonderfully weird Linux desktop.</span><a href="https://github.com/splinter-shell">Find us on GitHub ↗</a></footer>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Site>
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> In active development</p>
+      <h1>Make the desktop<br /> <em>your dojo.</em></h1>
+      <p class="lede">Splinter is a framework for building native Wayland shells with TypeScript and Svelte. Your desktop, your rules.</p>
+      <div class="actions"><a class="button" href={base + '/docs/'}>Explore the docs <span>→</span></a><a class="secondary" href="https://github.com/splinter-shell">View on GitHub ↗</a></div>
+    </div>
+    <div class="art"><img src={base + '/splinter.jpeg'} alt="An orange rat in a robe holding a green turtle shell" width="2048" height="2048" /></div>
+  </section>
+  <section class="wrap features" aria-label="What Splinter offers">
+    <div><span class="marker">TS</span><h2>Familiar tools.</h2><p>Write your UI in TypeScript. Start with Svelte and the styling tools you already know.</p></div>
+    <div><span class="marker">WL</span><h2>Native surfaces.</h2><p>QuickJS, Blitz and Vello run in a Rust process, with Wayland layer-shell surfaces and a typed system bus.</p></div>
+    <div><span class="marker">↗</span><h2>Room to grow.</h2><p>Build bars, launchers and panels. Share backend plugins through an open protocol in the making.</p></div>
+  </section>
+  <section class="wrap protocol"><div><p class="eyebrow">Open protocol · Working draft</p><h2>One backend. Many shells.</h2><p>SPP explores how plugin services can work across different desktop shells, each with its own frontend. A little teamwork goes a long way.</p></div><a class="secondary" href={base + '/spp/'}>Meet SPP →</a></section>
+</Site>
