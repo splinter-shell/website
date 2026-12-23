@@ -6,24 +6,36 @@ docs: true
 ---
 # Shell Plugin Protocol
 
-**SPP es un nombre provisional para una propuesta abierta de interoperabilidad.** El borrador actual explora un contrato compartido entre hosts de shells de escritorio y servicios de plugins.
+**Borrador 1.2 · 21 de diciembre de 2026**
 
-## Un servicio, muchos frontends
+SPP es un nombre provisional para una propuesta abierta de interoperabilidad. El servicio sin interfaz gráfica de un plugin puede ejecutarse sin modificaciones en hosts que admitan su runtime y las capacidades requeridas. Cada shell desarrolla su propio frontend y conserva el control de su arquitectura, runtime y API nativas.
 
-Un plugin puede proporcionar un backend sin interfaz gráfica que se ejecuta sin modificaciones en hosts compatibles. Cada shell tiene su propio frontend y decide cómo integrar el servicio en su escritorio.
+[Lee el borrador completo de la especificación (en inglés) →](./specification/)
 
-## Qué abarca el protocolo
+## El contrato común
 
-- Mensajes, identidad, handshake y ciclo de vida.
-- Estado retenido, comandos, eventos y disponibilidad.
-- Capacidades del host y perfiles de runtime versionados.
-- Reglas explícitas de confianza y acceso.
+- **Núcleo:** mensajes JSON, identidad, negociación de capacidades, ciclo de vida, estado retenido, comandos, eventos y errores. El servicio indica explícitamente que está listo, momento en que su estado inicial se hace visible como una instantánea.
+- **Estado y disponibilidad:** el estado pertenece a la instancia del servicio y desaparece cuando termina o falla. Un estado ausente significa desconocido o no disponible. El host informa por separado de la disponibilidad del servicio y de los motivos de fallo.
+- **Comandos y eventos:** las llamadas tienen un plazo y como máximo una respuesta terminal. Los eventos son transitorios, con pérdidas observables en caso de sobrecarga. Los comandos nunca deben descartarse silenciosamente.
+- **Acceso y confianza:** las interfaces de los plugins son privadas por defecto. Los plugins declaran capacidades públicas o sensibles y el host controla el acceso antes de la entrega. El borrador presupone plugins de confianza que se ejecutan con la autoridad del usuario.
+
+## Perfiles y capacidades
+
+La conformidad mínima propuesta es el núcleo más al menos un perfil de ejecución estandarizado. `exec`, que utiliza JSON por líneas en la entrada y salida estándar, es la base recomendada para la interoperabilidad. `luau@1` es un perfil provisional. El soporte de cada capacidad se declara y negocia individualmente, por lo que la conformidad con el protocolo y la compatibilidad con un plugin concreto son cuestiones distintas.
+
+| Estado | Alcance |
+| --- | --- |
+| Especificado | Envoltorio del núcleo, handshake, señal de preparación, estado, disponibilidad, comandos, ciclo de vida y modelo de acceso. `exec`, `system.log`, `system.exec@1`. |
+| Provisional | Eventos y control de sobrecarga, conexiones de frontends, `luau@1`, manifiesto del paquete, suite de conformidad y host de referencia. `system.fs@1`, `system.http@1`, `system.clipboard@1`, `system.open@1`, `shell.notify@1`, `shell.outputs@1`. |
+| Aplazado | Otras capacidades, descripciones de interfaces de servicios, descubrimiento de proveedores y consentimiento, aislamiento de procesos, perfil de compatibilidad separado de Noctalia, nombre y gobernanza. |
 
 ## Estado actual
 
-La fase de investigación ha producido dos estudios experimentales de compatibilidad. La implementación y la validación independiente son el siguiente paso, empezando por Splinter. Algunos elementos del protocolo están especificados, mientras que otros siguen siendo provisionales o se han aplazado.
+Dos experimentos de compatibilidad probaron cinco servicios de Noctalia sin modificaciones, incluido Bitwarden sin sesión iniciada. En el segundo experimento, un almacén de estado dedicado a la compatibilidad superó las 10 pruebas de aceptación y reprodujo los 8 comportamientos registrados de Noctalia. La fase de investigación ha concluido y el perfil de compatibilidad separado se ha aplazado.
 
-La propuesta busca una responsabilidad compartida entre implementaciones independientes. El nombre y la gobernanza siguen siendo decisiones abiertas.
+La validación continúa mediante la implementación, empezando por Splinter. La siguiente prueba de portabilidad consiste en ejecutar un servicio nativo en el host de referencia y en Splinter, cada uno con su propio frontend. La reciprocidad con Noctalia sigue aplazada.
+
+SPP sigue siendo una propuesta. Su estandarización requiere que un segundo host independiente implemente el protocolo y comparta su gobernanza. El nombre, la gobernanza y varias decisiones técnicas siguen abiertas para futuros colaboradores.
 
 ## Participa
 
