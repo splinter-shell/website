@@ -47,4 +47,6 @@ The shell defines its own settings, exposed to the UI through `config.settings`.
 
 Use `splinter-shell ctl reload` or send SIGHUP to reread configuration. Settings changes are published and only changed surfaces are recreated. Invalid configuration leaves the running configuration in place and publishes `config.error`. The bundle paths, fonts, renderer and logging level require a restart when changed in the manifest. Development mode can reload bundle contents in place.
 
-Lua configuration and applying plugin configuration changes through the supervisor are planned.
+## Plugin packages
+
+Configure a trusted SPP executable service under `[plugins.<alias>]` and set `package` to a directory containing `plugin.toml`. The path is relative to the configuration file that sets it. On reload, Splinter validates the packages before applying changes. The supervisor starts, stops or replaces affected services, or updates their private settings. Lua configuration is planned.

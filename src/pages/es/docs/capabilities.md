@@ -1,36 +1,35 @@
 ---
 layout: ../../../layouts/Site.astro
 title: Funcionalidades
-description: Superficies funcionales, servicios nativos y puntos de extensión previstos.
+description: Superficies nativas y servicios del sistema para shells Wayland.
 docs: true
 ---
 
 # Funcionalidades
 
-Los cimientos del runtime funcionan. Los servicios nativos y las superficies de escritorio especializadas se están desarrollando por etapas.
+Splinter ofrece superficies Wayland nativas y servicios con datos en tiempo real para barras, paneles y otras interfaces de shell.
 
 ## Superficies e interacción
 
 - Superficies layer-shell nativas en los monitores correspondientes, con conexión y desconexión de monitores y escalado fraccionario (con escala entera como alternativa).
 - Reserva de espacio en los bordes, visibilidad, paso de eventos y foco de teclado; los comandos en ejecución controlan zonas exclusivas, regiones de entrada, modos de teclado y visibilidad.
-- Las ventanas emergentes, los menús de bandeja, las formas de paneles fusionadas, el bloqueo de sesión y las pantallas de inicio de sesión siguen previstos.
+- Ventanas emergentes ancladas para barras y menús de bandeja, con comandos `shell.popup` para abrirlas, cerrarlas, alternarlas o cambiar su tamaño. Los shells pueden reservar espacio en los bordes y usar el elemento opcional `<merged-shape>` para dibujar paneles conectados.
+- El bloqueo de sesión y las pantallas de inicio de sesión figuran en la hoja de ruta.
 
 El prototipo de entrada de texto e IME superó las pruebas iniciales, con limitaciones pendientes en deshacer, portapapeles y ocultación de contraseñas.
 
 ## Servicios nativos del sistema
 
-El canal `shell.monitors` proporciona información en tiempo real sobre los monitores conectados. El servicio de estadísticas publica `system.cpu`, `system.memory` y `system.disk` bajo demanda.
+El canal `shell.monitors` informa en tiempo real de las pantallas conectadas. Los siguientes servicios están integrados en el runtime. Su disponibilidad depende del compositor y de los servicios del sistema en ejecución.
 
-Ya existen esquemas y lógica de procesamiento para partes de Hyprland, audio, MPRIS, energía, brillo, red, Bluetooth, notificaciones y descubrimiento de aplicaciones. Sus integraciones completas con datos reales siguen previstas.
-
-| Área | Funcionalidades previstas |
+| Área | Funcionalidades disponibles |
 | --- | --- |
-| Ventanas y espacios de trabajo | Espacios de trabajo, clientes, monitores y comandos de Hyprland; control de ventanas Wayland toplevel |
-| Audio y multimedia | Volumen, silencio, dispositivos y flujos por aplicación mediante PipeWire; reproducción MPRIS |
-| Conectividad | Estado y búsqueda de redes, estado de Bluetooth |
-| Energía y hardware | Batería, brillo, GPU, temperaturas y uso de red |
-| Integración de escritorio | Notificaciones, No molestar, bandeja del sistema, descubrimiento de aplicaciones y caché de imágenes |
-| Sesión | Detección e inhibición de inactividad, acciones de sesión, screencopy, PAM, polkit y greetd |
+| Ventanas y espacios de trabajo | Espacios de trabajo, clientes, monitores, ventana activa y comandos de Hyprland |
+| Audio y multimedia | Controles de volumen, silencio y dispositivo predeterminado mediante PipeWire, y controles de reproducción mediante MPRIS |
+| Conectividad | Estado de red y búsqueda de redes Wi-Fi mediante NetworkManager, y estado y controles de dispositivos mediante BlueZ |
+| Energía y hardware | Batería, perfiles de energía, brillo de pantalla y teclado, y estadísticas de CPU, memoria y disco bajo demanda |
+| Integración de escritorio | Notificaciones con modo No molestar y opción de borrado, elementos de bandeja y submenús |
+| Sesión | Comandos de energía y cierre de sesión mediante logind, y estado de suspensión y reanudación |
 
 ## Experiencia para autores
 
@@ -48,4 +47,6 @@ El socket admite `get`, `sub`, `cmd` y `reload`.
 
 ## Plugins y funcionalidades futuras
 
-El alojamiento SPP, la supervisión de plugins y la configuración Lua están previstos. El tiempo, las letras de canciones, los visualizadores, la grabación de pantalla y las integraciones con APIs web podrán desarrollarse como plugins. Otros compositores, métricas de hardware, controles de conectividad y adaptadores de interfaz son objetivos posteriores.
+El primer [adaptador SPP](../../spp/) ejecuta plugins de confianza y expone sus interfaces públicas en el bus tipado. El ejemplo en Python ya se ha ejecutado en una sesión real. La configuración con Lua, más capacidades del host SPP y otros perfiles de ejecución figuran en la hoja de ruta.
+
+Las siguientes fases abarcan el control de ventanas Wayland, la detección e inhibición de inactividad, la captura de pantalla, la autenticación, el descubrimiento de aplicaciones, la caché de imágenes, el audio por aplicación y más métricas de hardware.

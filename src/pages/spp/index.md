@@ -33,7 +33,7 @@ The proposed minimum conformance is Core plus at least one standardized executio
 
 Two compatibility experiments exercised five unchanged Noctalia services, including Bitwarden in a logged-out state. In the second experiment, a dedicated compatibility store passed all 10 acceptance tests and matched all 8 recorded Noctalia behaviors. The research phase is closed, and the separate compatibility profile is parked.
 
-Further validation proceeds through implementation, starting with Splinter. The next portability test is a native service running under both the reference host and Splinter, each with its own frontend. Reciprocity with Noctalia remains deferred.
+Splinter now hosts trusted `exec` services through an adapter based on Draft 1.2. The Python example passed a headless integration test and ran on the live bus, where it published state, answered a command and restarted after being killed. The next portability test is a service running under both the reference host and Splinter, each with its own frontend. Reciprocity with Noctalia remains deferred.
 
 SPP remains a proposal. Standardization requires a second independent host to implement it and share control of it. Naming, governance and several technical decisions remain open for prospective co-designers.
 

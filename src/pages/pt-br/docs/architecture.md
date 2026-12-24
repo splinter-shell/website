@@ -32,4 +32,4 @@ Defina `SPLINTER_DEV=1` para monitorar o bundle e reconstruir cada superfície s
 
 ## Estendendo um shell
 
-O adaptador SPP proposto hospedará backends de plugins e autorizará o acesso ao estado, comandos e eventos públicos. Configuração Lua e outras integrações de interface estão planejadas.
+O primeiro adaptador SPP do Splinter executa serviços `exec` confiáveis sob um supervisor de processos. O barramento tipado disponibiliza estado público, comandos e eventos transitórios conforme as permissões de acesso. A configuração em Lua e outras integrações de interface estão planejadas.

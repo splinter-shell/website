@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Site.astro
 title: Roteiro
-description: As fases planejadas de desenvolvimento do Splinter.
+description: As fases de desenvolvimento do Splinter e o que já funciona.
 docs: true
 ---
 # Roteiro
@@ -14,11 +14,11 @@ A base do runtime está em funcionamento: superfícies layer-shell nativas, cone
 
 ## Fase 1 · Serviços cotidianos do sistema
 
-O serviço de estatísticas de CPU, memória e disco sob demanda está integrado ao runtime. Esquemas e lógica de processamento de outros serviços já existem; integrações em tempo real de áreas de trabalho, áudio, mídia, bateria, brilho, rede, Bluetooth, notificações e bandeja ainda estão planejadas.
+Os serviços nativos já estão integrados ao runtime. No Hyprland, a barra e o painel do svelte-shell usam dados reais de áreas de trabalho, áudio, mídia, energia, conectividade e estatísticas do sistema. Os testes de memória e atividade em repouso passaram no notebook, e o áudio voltou após reiniciar o PipeWire. Ainda faltam testes no desktop e verificações de reinicialização do Hyprland e do Bluetooth em uma sessão real.
 
 ## Fase 2 · Superfícies e extensibilidade
 
-Desenvolver popouts ancorados, formas complexas de painéis, ações de sessão e controles de notificações. Implementar o adaptador e o supervisor SPP do host, com um plugin Python como primeiro exemplo completo planejado.
+Popouts ancorados, submenus da bandeja, formas de painéis mescladas, ações de sessão via logind e controles de notificações já foram implementados. Os popouts da barra e a suspensão e retomada foram testados em uma sessão real do Hyprland. Os testes dos menus usaram um item de bandeja de teste, e o encerramento da sessão foi testado com um serviço logind simulado. O primeiro adaptador SPP do Splinter supervisiona serviços executáveis confiáveis. O exemplo em Python publicou estado, respondeu a um comando e voltou a funcionar após reiniciar.
 
 ## Fase 3 · Experiências desktop completas
 
@@ -32,4 +32,14 @@ Introduzir configuração Lua, publicar pacotes do runtime e do SDK, preparar um
 
 Explorar mais integrações com frameworks de interface, suporte a outros compositores, controles mais profundos de conectividade e recursos e perfis de runtime adicionais do SPP.
 
-O projeto busca manter o consumo de memória previsível e as ativações da CPU em repouso próximas de zero. Cada etapa tem como meta até 230 MB de PSS com dois monitores, Vello CPU e build de release (mediana dos últimos dez minutos de uma execução de vinte minutos). O resultado da medição da etapa 0 ainda está pendente.
+## Testes de memória e atividade em repouso
+
+A meta de cada fase é usar até 230 MB de PSS e manter os despertares da CPU em repouso próximos de zero. As compilações de release foram testadas em um notebook com Hyprland, Vello CPU e duas saídas de vídeo, uma delas virtual. O PSS é a mediana dos últimos dez minutos de uma execução de vinte minutos.
+
+| Execução | PSS mediano |
+| --- | ---: |
+| Fase 0 · barra e OSD | 60,7 MiB |
+| Fase 1 · serviços ativos e painel | 93,6 MiB |
+| Fase 2 · shell com suporte a popouts e plugin em Python | 102,8 MiB |
+
+As três execuções ficaram dentro da meta de memória. O total da fase 2 inclui o processo do plugin. Os popouts ficaram fechados durante a medição contínua.

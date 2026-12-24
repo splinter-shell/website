@@ -47,4 +47,6 @@ O shell define suas próprias configurações, disponíveis na interface por mei
 
 Use `splinter-shell ctl reload` ou envie SIGHUP para reler a configuração. Alterações nos ajustes são publicadas e apenas as superfícies modificadas são recriadas. Uma configuração inválida mantém a configuração em execução e publica `config.error`. Alterações nos caminhos do bundle, nas fontes, no renderizador e no nível de log do manifesto exigem reinicialização. O modo de desenvolvimento permite recarregar o conteúdo do bundle em execução.
 
-A configuração em Lua e a aplicação das mudanças nos plugins pelo supervisor estão planejadas.
+## Pacotes de plugins
+
+Configure um serviço executável SPP confiável em `[plugins.<alias>]` e use `package` para indicar um diretório com `plugin.toml`. O caminho é relativo ao arquivo de configuração que o define. Na recarga, o Splinter valida os pacotes antes de aplicar as mudanças. O supervisor inicia, encerra ou substitui os serviços afetados, ou atualiza suas configurações privadas. A configuração em Lua está planejada.

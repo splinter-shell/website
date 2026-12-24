@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Site.astro
 title: Hoja de ruta
-description: Las fases de desarrollo previstas para Splinter.
+description: Las fases de desarrollo de Splinter y lo que ya funciona.
 docs: true
 ---
 # Hoja de ruta
@@ -14,11 +14,11 @@ Los cimientos del runtime funcionan: superficies layer-shell nativas, conexión 
 
 ## Fase 1 · Servicios cotidianos del sistema
 
-El servicio de estadísticas de CPU, memoria y disco bajo demanda está integrado en el runtime. Ya existen esquemas y lógica de procesamiento de otros servicios; las integraciones en tiempo real de espacios de trabajo, audio, multimedia, batería, brillo, red, Bluetooth, notificaciones y bandeja siguen previstas.
+Los servicios nativos ya están integrados en el runtime. En Hyprland, la barra y el panel de svelte-shell usan datos reales de espacios de trabajo, audio, multimedia, energía, conectividad y estadísticas del sistema. Las pruebas de memoria y actividad en reposo se superaron en el portátil, y el audio se recuperó tras reiniciar PipeWire. Quedan por hacer las pruebas en el equipo de escritorio y las comprobaciones de reinicio de Hyprland y Bluetooth en una sesión real.
 
 ## Fase 2 · Superficies y extensibilidad
 
-Desarrollar ventanas emergentes ancladas, formas complejas de paneles, acciones de sesión y controles de notificaciones. Implementar el adaptador y supervisor SPP del host, con un plugin Python como primer ejemplo integral previsto.
+Ya están implementadas las ventanas emergentes ancladas, los submenús de bandeja, las formas fusionadas de los paneles, las acciones de sesión mediante logind y los controles de notificaciones. Las ventanas emergentes de la barra y la suspensión y reanudación se probaron en una sesión real de Hyprland. Los menús se validaron con un elemento de bandeja de prueba y el cierre de sesión se probó con un servicio logind simulado. El primer adaptador SPP de Splinter supervisa servicios ejecutables de confianza. El ejemplo en Python publicó estado, respondió a un comando y se recuperó tras reiniciarse.
 
 ## Fase 3 · Experiencias de escritorio completas
 
@@ -32,4 +32,14 @@ Introducir la configuración con Lua, publicar los paquetes del runtime y del SD
 
 Explorar más integraciones con frameworks de interfaz, soporte para otros compositores, controles más completos de conectividad y capacidades y perfiles de runtime adicionales de SPP.
 
-El proyecto busca mantener un consumo de memoria predecible y las activaciones de CPU en reposo cerca de cero. Cada etapa tiene como objetivo un máximo de 230 MB de PSS con dos monitores, Vello CPU y compilación de release (mediana de los últimos diez minutos de una ejecución de veinte minutos). El resultado de la medición de la etapa 0 sigue pendiente.
+## Pruebas de memoria y actividad en reposo
+
+Cada fase aspira a un máximo de 230 MB de PSS y a mantener las activaciones de CPU en reposo cerca de cero. Las compilaciones de release se probaron en un portátil con Hyprland, Vello CPU y dos salidas de vídeo, una de ellas virtual. El PSS es la mediana de los últimos diez minutos de una ejecución de veinte minutos.
+
+| Ejecución | PSS mediano |
+| --- | ---: |
+| Fase 0 · barra y OSD | 60,7 MiB |
+| Fase 1 · servicios activos y panel | 93,6 MiB |
+| Fase 2 · shell con ventanas emergentes y plugin en Python | 102,8 MiB |
+
+Las tres ejecuciones quedaron dentro del objetivo de memoria. El total de la fase 2 incluye el proceso del plugin. Las ventanas emergentes permanecieron cerradas durante la medición continua.

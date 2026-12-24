@@ -11,21 +11,21 @@ Splinter is a framework for building Wayland desktop shells in TypeScript. Shell
 
 ## What you can build
 
-The runtime can create bars, on-screen displays and overlays across monitors. The minimal Svelte example shows connected outputs using `store()` and `shell.monitors`. The Caelestia port, svelte-shell, runs its bar and OSD on Hyprland with live monitor state and fixtures for the remaining services.
+The runtime can create bars, on-screen displays, overlays and anchored popouts across monitors. The minimal Svelte example shows connected outputs using `store()` and `shell.monitors`. On Hyprland, svelte-shell, the Caelestia port, runs its bar, dashboard and popouts with live system data.
 
-Dashboards, launchers, notification centers, lock screens and greeters are part of the wider design. More live system services and specialized surfaces are still in development.
+Specialized surfaces for session locks and greeters are on the roadmap.
 
 ## How it fits together
 
 - **Author API:** a framework-neutral TypeScript SDK, with a working Svelte integration and Vite preset.
 - **Runtime:** QuickJS inside a Rust process, with native Wayland layer surfaces.
 - **Rendering:** Blitz and Vello for layout and drawing, with CPU and GPU backends.
-- **System services:** a typed message bus for state, commands and replies, with live monitor and system statistics channels.
+- **System services:** a typed bus for live state and commands, including workspaces, audio, media, power and connectivity.
 - **Configuration:** TOML manifests and user overrides, with live reload and planned Lua scripting.
-- **Extensions:** supervised plugin services through the proposed Shell Plugin Protocol (SPP) are planned.
+- **Extensions:** Splinter supervises trusted executable plugin services through its initial Shell Plugin Protocol (SPP) adapter.
 
 ## Project status
 
-Splinter is under active development. The runtime foundations work and the native service layer is growing. SDK packages, a shell template and installation instructions are planned for a later wave.
+Splinter is under active development. Desktop hardware checks and additional desktop integrations are on the roadmap. SDK packages, a shell template and installation instructions are planned for a later wave.
 
 Explore the [capabilities](./capabilities/), [architecture](./architecture/), [configuration](./configuration/) and [roadmap](./roadmap/).

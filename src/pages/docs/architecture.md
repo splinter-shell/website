@@ -32,4 +32,4 @@ Set `SPLINTER_DEV=1` to watch bundle files and rebuild each surface in place whi
 
 ## Extending a shell
 
-The proposed SPP adapter will host plugin backends and authorize their public state, commands and events. Lua configuration and additional UI integrations are planned.
+Splinter’s initial SPP adapter runs trusted `exec` services under a process supervisor. The typed bus exposes authorized public state, commands and transient events. Lua configuration and additional UI integrations are planned.

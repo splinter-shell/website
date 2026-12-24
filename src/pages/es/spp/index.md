@@ -33,7 +33,7 @@ La conformidad mínima propuesta es el núcleo más al menos un perfil de ejecuc
 
 Dos experimentos de compatibilidad probaron cinco servicios de Noctalia sin modificaciones, incluido Bitwarden sin sesión iniciada. En el segundo experimento, un almacén de estado dedicado a la compatibilidad superó las 10 pruebas de aceptación y reprodujo los 8 comportamientos registrados de Noctalia. La fase de investigación ha concluido y el perfil de compatibilidad separado se ha aplazado.
 
-La validación continúa mediante la implementación, empezando por Splinter. La siguiente prueba de portabilidad consiste en ejecutar un servicio nativo en el host de referencia y en Splinter, cada uno con su propio frontend. La reciprocidad con Noctalia sigue aplazada.
+Splinter ya aloja servicios `exec` de confianza mediante un adaptador basado en el borrador 1.2. El ejemplo en Python superó una prueba de integración sin compositor y se ejecutó sobre el bus real, donde publicó estado, respondió a un comando y se reinició tras forzar el cierre del proceso. La siguiente prueba de portabilidad consiste en ejecutar un servicio en el host de referencia y en Splinter, cada uno con su propio frontend. La reciprocidad con Noctalia sigue aplazada.
 
 SPP sigue siendo una propuesta. Su estandarización requiere que un segundo host independiente implemente el protocolo y comparta su gobernanza. El nombre, la gobernanza y varias decisiones técnicas siguen abiertas para futuros colaboradores.
 

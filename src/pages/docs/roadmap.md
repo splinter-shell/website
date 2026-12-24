@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Site.astro
 title: Roadmap
-description: The planned development waves for Splinter.
+description: Splinter’s development waves and what is working today.
 docs: true
 ---
 # Roadmap
@@ -14,11 +14,11 @@ The runtime foundations are in place: native layer surfaces, monitor hotplug and
 
 ## Wave 1 · Everyday system services
 
-The on-demand CPU, memory and disk statistics service is wired into the runtime. Schemas and pure logic for other services have landed; live workspace, audio, media, battery, brightness, network, Bluetooth, notification and tray integrations are still planned.
+The native services are wired into the runtime. On Hyprland, the svelte-shell bar and dashboard use live workspace, audio, media, power, connectivity and system data. The laptop memory and idle checks passed, and PipeWire recovered after a restart. Desktop hardware and live Hyprland and Bluetooth restart checks are still open.
 
 ## Wave 2 · Surfaces and extensibility
 
-Develop anchored popouts, complex panel shapes, session actions and notification controls. Implement the SPP host adapter and supervisor, with a Python plugin as the first planned end-to-end example.
+Anchored popouts, nested tray menus, merged panel shapes, logind session actions and notification controls are implemented. The bar popouts and suspend/resume were exercised on a live Hyprland session. Tray-menu testing used a test item, and logout was tested against a mock logind service. Splinter’s first SPP adapter supervises trusted executable services. The Python example published state, answered a command and recovered after a restart.
 
 ## Wave 3 · Complete desktop experiences
 
@@ -32,4 +32,14 @@ Introduce Lua configuration, publish runtime and SDK packages, prepare a shell t
 
 Explore more UI framework integrations, additional compositor support, deeper connectivity controls, additional SPP capabilities and runtime profiles.
 
-The project aims to keep memory usage predictable and idle wakeups near zero. Each wave targets at most 230 MB PSS across two monitors using Vello CPU in a release build (median of the last ten minutes of a twenty-minute run). The Wave 0 gate result is still pending.
+## Memory and idle checks
+
+Each wave targets at most 230 MB PSS and near-zero idle wakeups. Laptop release builds on Hyprland with Vello CPU and two outputs, one headless, measured median PSS over the last ten minutes of a twenty-minute run.
+
+| Run | Median PSS |
+| --- | ---: |
+| Wave 0 · bar and OSD | 60.7 MiB |
+| Wave 1 · live services and dashboard | 93.6 MiB |
+| Wave 2 · popout-enabled shell and Python plugin | 102.8 MiB |
+
+All three runs met the memory target. The Wave 2 total includes the plugin process. Popouts were closed during the steady run.
